@@ -36,8 +36,6 @@ const warningEl = document.getElementById("warning-banner") as HTMLElement;
 const hudDom = document.getElementById("hud-dom") as HTMLElement;
 const killFeedEl = document.getElementById("kill-feed") as HTMLElement;
 const damageFlashEl = document.getElementById("damage-flash") as HTMLElement;
-const webcamVideo = document.getElementById("webcam-video") as HTMLVideoElement;
-const webcamCanvas = document.getElementById("webcam-canvas") as HTMLCanvasElement;
 
 const screenLoading = document.getElementById("screen-loading") as HTMLElement;
 const screenMenu = document.getElementById("screen-menu") as HTMLElement;
@@ -87,7 +85,7 @@ const gameState = new GameState();
 const jetHandles = new Map<Entity, JetHandles>();
 const audio = new AudioEngine();
 const hud = new HUD(hudCanvas, warningEl);
-const inputManager = new InputManager(webcamVideo, webcamCanvas);
+const inputManager = new InputManager();
 
 function spawnAircraft(faction: "player" | "enemy", position: THREE.Vector3): Entity {
   const scheme = faction === "player" ? PLAYER_SCHEME : ENEMY_SCHEME;
@@ -480,7 +478,7 @@ document.querySelectorAll<HTMLButtonElement>(".scheme-btn").forEach((btn) => {
 
 document.getElementById("btn-start")!.addEventListener("click", async () => {
   await audio.resume();
-  await inputManager.setScheme(selectedScheme);
+  inputManager.setScheme(selectedScheme);
   resetMission();
   gameState.mode = "playing";
   screenMenu.classList.add("hidden");

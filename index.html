@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SKYFIRE ACES</title>
+  <title>FIGHT OR FLIGHT</title>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
@@ -13,7 +13,7 @@
 
     <div id="screen-loading" class="screen">
       <div class="panel">
-        <h1>SKYFIRE ACES</h1>
+        <h1>FIGHT OR FLIGHT</h1>
         <p class="mono" id="loading-label">INITIALIZING FLIGHT SYSTEMS…</p>
         <div class="bar"><div class="bar-fill" id="loading-bar"></div></div>
       </div>
@@ -21,13 +21,12 @@
 
     <div id="screen-menu" class="screen hidden">
       <div class="panel">
-        <h1>SKYFIRE ACES</h1>
+        <h1>Fight or Flight</h1>
         <p class="subtitle mono">ARCADE AERIAL COMBAT — TECH DEMO SCAFFOLD</p>
 
         <div class="control-select">
           <button class="scheme-btn active" data-scheme="keyboard">KEYBOARD</button>
           <button class="scheme-btn" data-scheme="mouse">MOUSE + KEYBOARD</button>
-          <button class="scheme-btn" data-scheme="webcam">WEBCAM GESTURE</button>
         </div>
 
         <button id="btn-start" class="primary-btn">START ENGINES</button>
@@ -67,10 +66,6 @@
 
     <!-- Red screen flash when the player takes damage -->
     <div id="damage-flash"></div>
-
-    <!-- Hidden video/canvas used by the webcam gesture input module -->
-    <video id="webcam-video" playsinline autoplay muted class="hidden"></video>
-    <canvas id="webcam-canvas" class="hidden"></canvas>
   </div>
 
   <script type="module" src="/src/main.ts"></script>

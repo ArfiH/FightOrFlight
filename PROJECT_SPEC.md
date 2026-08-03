@@ -1,4 +1,4 @@
-# SKYFIRE ACES — Project Spec & Build-Out Roadmap
+# FIGHT OR FLIGHT — Project Spec & Build-Out Roadmap
 
 Status as of this document: scaffold complete. `npm install`,
 `npm run typecheck`, and `npm run build` all pass. The game has
@@ -43,7 +43,7 @@ scope.
 - Procedural jet mesh (primitives only, player + enemy color schemes)
 - Arcade flight model: bank-to-turn, throttle/afterburner, soft stall
 - Chase camera with speed-reactive FOV, plus a cockpit-view toggle
-- Keyboard, mouse, and webcam control schemes (see below)
+- Keyboard and mouse control schemes (see below)
 - Gun (tracer projectiles + hit detection) and homing missiles with
   a cone/time-based lock-on system
 - Enemy AI: patrol → engage → evade state machine, reacts to being
@@ -61,13 +61,6 @@ corresponding files for the recommended upgrade path:**
 - `fx/ParticleSystem.ts` — per-particle size/fade isn't actually
   applied (stock `THREE.PointsMaterial` ignores the `size` buffer
   attribute); needs a custom `ShaderMaterial`.
-- `input/WebcamGestureInput.ts` — uses frame-differencing motion
-  centroid tracking, not real hand-landmark detection. The class API
-  is designed so swapping in `@mediapipe/tasks-vision`'s
-  HandLandmarker is a contained change (see file header comment).
-  "Eye gesture" control specifically (gaze tracking, as opposed to
-  hand/motion tracking) is not implemented at all — would need a
-  dedicated model like WebGazer.js.
 - `ai/behaviors/Evade.ts` — a single hard-break maneuver, not aware
   of missile approach angle, terrain, or allies.
 - `world/clouds/Clouds.ts` — flat billboard sprites, not volumetric.
@@ -125,8 +118,8 @@ src/aircraft/   types.ts (ControlInput, color schemes),
                 AircraftFactory (procedural jet mesh),
                 FlightModel (pure physics step + ground collision),
                 FlightSystem (ECS wrapper around FlightModel)
-src/input/      KeyboardInput, MouseInput, WebcamGestureInput,
-                InputManager (blends all three into one ControlInput)
+src/input/      KeyboardInput, MouseInput,
+                InputManager (blends both into one ControlInput)
 src/weapons/    LockOnSystem, Gun, Missile
 src/ai/         Steering.ts (shared helper), behaviors/{Patrol,Engage,Evade},
                 AIController (the per-enemy state machine)
@@ -216,10 +209,7 @@ visually run. In priority order, actually fly it and check:
 3. **HUD projection math** in `HUD.drawTargets` — verify target boxes
    actually track enemies on screen correctly, especially near the
    edges of the view frustum.
-4. **Webcam fallback tracking** — the frame-diff threshold (`28`) and
-   motion-ratio thresholds in `WebcamGestureInput` were chosen without
-   testing against a real camera/lighting condition; expect to retune.
-5. **Balance**: gun damage/fire rate, missile turn rate, enemy health,
+4. **Balance**: gun damage/fire rate, missile turn rate, enemy health,
    lock time — all first-guess numbers in `Config.ts`.
 
 ## 7. Roadmap
@@ -230,7 +220,7 @@ typecheck.
 
 **Phase 1 — Make it fly (verification, not new features)**
 Run it. Fix whatever's visually broken from Section 6. Confirm: the
-plane responds correctly to all three control schemes, the camera
+plane responds correctly to both control schemes, the camera
 tracks smoothly, terrain/ocean/sky render without z-fighting or
 seams, HUD tapes and horizon ladder read correctly during a turn.
 *Done when:* you can take off, fly a loop, and land (or at least fly
@@ -245,17 +235,7 @@ probably the single highest-value visual upgrade available.
 *Done when:* a full dogfight against 6 AI enemies feels tense and
 readable, not chaotic or trivial.
 
-**Phase 3 — Webcam/gesture upgrade**
-Swap `WebcamGestureInput`'s fallback for real hand tracking via
-`@mediapipe/tasks-vision` (HandLandmarker), keeping the existing
-class API so `InputManager` doesn't change. Add a visible on-screen
-hand/landmark overlay so players can see what the camera sees. If
-pursuing "eye gesture" specifically, evaluate WebGazer.js as a
-separate, additive input source rather than replacing hand tracking.
-*Done when:* webcam mode is comfortably playable without the keyboard
-fallback carrying it.
-
-**Phase 4 — Visual pass**
+**Phase 3 — Visual pass**
 Terrain: add a second noise octave for detail closer to the camera,
 consider chunking + LOD if draw distance needs to grow. Ocean: add
 foam near coastlines. Clouds: replace flat billboards with a cheap
@@ -266,17 +246,16 @@ performance allows — note this needs `EffectComposer` +
 *Done when:* a screenshot reads as intentional and stylized, not
 "programmer art."
 
-**Phase 5 — Mission structure**
+**Phase 4 — Mission structure**
 Enemy waves/respawn, difficulty scaling, maybe a second mission type
 (escort, strike). Persistent best-score. *Done when:* there's a
 reason to play more than once.
 
-**Phase 6 — Performance pass**
-Profile on a mid-range laptop (this matters — webcam control implies
-laptop hardware, not a gaming desktop). Check particle count caps,
+**Phase 5 — Performance pass**
+Profile on a mid-range laptop. Check particle count caps,
 terrain vertex count, draw calls with several AI + missiles + bullets
 on screen at once. *Done when:* frame rate holds up under a full
-dogfight with webcam control active simultaneously.
+dogfight.
 
 ## 8. Kickoff prompt for the agentic tool
 
@@ -285,7 +264,7 @@ message to yourself:
 
 > Read PROJECT_SPEC.md and README.md in full. Run `npm install &&
 > npm run dev`, open it in a browser, and actually fly the plane in
-> all three control schemes. Compare what you see against Section 6
+> both control schemes. Compare what you see against Section 6
 > ("Known gaps to verify first") and fix what's broken before adding
 > anything new. Report back what you found — especially whether the
 > sign conventions in FlightModel.stepFlight need flipping — before
@@ -295,6 +274,5 @@ message to yourself:
 
 - Multiplayer
 - Licensed/real-world aircraft names or liveries
-- Mobile touch controls (webcam mode already targets laptop-class
-  hardware; touch would be a separate control scheme)
+- Mobile touch controls (touch would be a separate control scheme)
 - Save/progression systems beyond an in-memory score

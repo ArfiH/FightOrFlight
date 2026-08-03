@@ -111,6 +111,5 @@ export const Config = {
 
   input: {
     mouseSensitivity: 1.0,
-    webcamSensitivity: 1.2,
   },
 } as const;
