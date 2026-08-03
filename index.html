@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SKYFIRE ACES</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="viewport"></canvas>
+    <canvas id="hud-canvas"></canvas>
+
+    <div id="screen-loading" class="screen">
+      <div class="panel">
+        <h1>SKYFIRE ACES</h1>
+        <p class="mono" id="loading-label">INITIALIZING FLIGHT SYSTEMS…</p>
+        <div class="bar"><div class="bar-fill" id="loading-bar"></div></div>
+      </div>
+    </div>
+
+    <div id="screen-menu" class="screen hidden">
+      <div class="panel">
+        <h1>SKYFIRE ACES</h1>
+        <p class="subtitle mono">ARCADE AERIAL COMBAT — TECH DEMO SCAFFOLD</p>
+
+        <div class="control-select">
+          <button class="scheme-btn active" data-scheme="keyboard">KEYBOARD</button>
+          <button class="scheme-btn" data-scheme="mouse">MOUSE + KEYBOARD</button>
+          <button class="scheme-btn" data-scheme="webcam">WEBCAM GESTURE</button>
+        </div>
+
+        <button id="btn-start" class="primary-btn">START ENGINES</button>
+
+        <div class="legend mono">
+          <div><b>W/S or ↑/↓</b> pitch</div>
+          <div><b>A/D or ←/→</b> steer left/right</div>
+          <div><b>SHIFT</b> afterburner</div>
+          <div><b>SPACE</b> gun</div>
+          <div><b>M</b> fire missile (when locked)</div>
+          <div><b>C</b> camera view</div>
+          <div><b>ESC</b> pause</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-pause" class="screen hidden">
+      <div class="panel">
+        <h1>PAUSED</h1>
+        <button id="btn-resume" class="primary-btn">RESUME</button>
+        <button id="btn-quit" class="primary-btn">QUIT TO MENU</button>
+      </div>
+    </div>
+
+    <div id="screen-end" class="screen hidden">
+      <div class="panel">
+        <h1 id="end-title">MISSION COMPLETE</h1>
+        <p class="mono" id="end-stats"></p>
+        <button id="btn-restart" class="primary-btn">FLY AGAIN</button>
+      </div>
+    </div>
+
+    <div id="hud-dom" class="hidden">
+      <div id="warning-banner" class="mono hidden"></div>
+      <div id="kill-feed" class="hidden"></div>
+    </div>
+
+    <!-- Red screen flash when the player takes damage -->
+    <div id="damage-flash"></div>
+
+    <!-- Hidden video/canvas used by the webcam gesture input module -->
+    <video id="webcam-video" playsinline autoplay muted class="hidden"></video>
+    <canvas id="webcam-canvas" class="hidden"></canvas>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
